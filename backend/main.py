@@ -6,9 +6,10 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from api import archive, auth, events, settings, stats, system
+from api import archive, auth, camera, device, events, settings, stats, system
 from models.database import get_conn, init_db, _lock
 from services import auth_service
+from services import light_service
 
 app = FastAPI(title="OVS Backend", version="1.0.0")
 app.add_middleware(
@@ -20,7 +21,7 @@ app.add_middleware(
 )
 
 # Публичные эндпоинты (без проверки сессии)
-PUBLIC_PREFIXES = ("/api/auth", "/api/health", "/docs", "/openapi.json", "/redoc")
+PUBLIC_PREFIXES = ("/api/auth", "/api/health", "/api/device/telemetry", "/docs", "/openapi.json", "/redoc")
 
 # Эндпоинты только для admin
 ADMIN_PREFIXES = ("/api/settings",)
@@ -58,7 +59,7 @@ async def auth_middleware(request: Request, call_next):
     return await call_next(request)
 
 
-for r in (auth.router, events.router, stats.router, settings.router, archive.router, system.router):
+for r in (auth.router, camera.router, device.router, events.router, stats.router, settings.router, archive.router, system.router):
     app.include_router(r)
 
 try:
@@ -106,3 +107,10 @@ def startup():
     init_db()
     auth_service.seed_default_users()
     _seed_demo()
+
+@app.on_event("startup")
+def startup():
+    init_db()
+    auth_service.seed_default_users()
+    _seed_demo()
+    light_service.start_monitor()

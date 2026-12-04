@@ -14,29 +14,17 @@
   --amber: #fbbf24; --red: #fb4d6d; --magenta: #e879f9; --orange: #fb923c;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: linear-gradient(180deg, var(--bg0), var(--bg1));
-  color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif;
-  min-height: 100vh; overflow-x: hidden;
-}
+body { background: linear-gradient(180deg, var(--bg0), var(--bg1)); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; min-height: 100vh; overflow-x: hidden; }
 ::selection { background: var(--cyan); color: #04121c; }
 a { color: var(--cyan); text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 input, select, textarea { font: inherit; color: var(--text); }
 .mono { font-family: "Cascadia Code", Consolas, monospace; }
+@keyframes camBlink { 50% { opacity: 0; } }
 
-/* ============ LOGIN SCREEN ============ */
-#loginScreen {
-  position: fixed; inset: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #0a1120, #121e33);
-}
-.login-box {
-  width: min(420px, 92vw);
-  background: var(--surface); border: 1px solid var(--line2);
-  border-radius: 20px; padding: 36px 32px;
-  box-shadow: 0 30px 80px rgba(0,0,0,.5);
-}
+/* LOGIN */
+#loginScreen { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0a1120, #121e33); }
+.login-box { width: min(420px, 92vw); background: var(--surface); border: 1px solid var(--line2); border-radius: 20px; padding: 36px 32px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .login-box h1 { font-size: 22px; margin-bottom: 6px; }
 .login-box .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 22px; }
 .login-box label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .8px; color: var(--faint); text-transform: uppercase; margin: 14px 0 6px; }
@@ -48,14 +36,8 @@ input, select, textarea { font: inherit; color: var(--text); }
 .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .login-brand svg { width: 34px; height: 34px; }
 
-/* ============ HEADER ============ */
-header {
-  position: sticky; top: 0; z-index: 50; height: 64px;
-  display: flex; align-items: center; gap: 18px;
-  padding: 0 clamp(14px, 3vw, 32px);
-  background: color-mix(in srgb, var(--bg0) 82%, transparent);
-  backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-}
+/* HEADER */
+header { position: sticky; top: 0; z-index: 50; height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 clamp(14px, 3vw, 32px); background: color-mix(in srgb, var(--bg0) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
 .brand svg { width: 30px; height: 30px; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--cyan) 60%, transparent)); }
 nav { display: flex; gap: 4px; margin-left: 8px; }
@@ -70,19 +52,17 @@ nav a.active { color: var(--cyan); background: color-mix(in srgb, var(--cyan) 12
 .btn { padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 14px; transition: .2s; display: inline-flex; align-items: center; gap: 8px; }
 .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #04121c; box-shadow: 0 6px 22px color-mix(in srgb, var(--cyan) 28%, transparent); }
 .btn-primary:hover { transform: translateY(-2px); }
+.btn-primary:disabled { opacity: .6; transform: none; cursor: wait; }
 .btn-ghost { border: 1px solid var(--line2); color: var(--text); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
 .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
-
 #armBtn { padding: 9px 16px; border-radius: 11px; font-weight: 800; font-size: 13px; transition: .2s; background: linear-gradient(135deg, var(--lime), var(--ok)); color: #0a1408; box-shadow: 0 4px 18px color-mix(in srgb, var(--lime) 30%, transparent); }
 #armBtn.off { background: var(--surface2); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); box-shadow: none; }
-
 .user-chip { display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 12px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--line2); font-size: 12.5px; font-weight: 700; }
-.user-chip .u-name { color: var(--text); }
 .user-chip button { color: var(--faint); font-size: 16px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
 .user-chip button:hover { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
 
-/* ============ LAYOUT ============ */
+/* LAYOUT */
 main { max-width: 1240px; margin: 0 auto; padding: 96px clamp(14px, 3vw, 32px) 40px; }
 section { scroll-margin-top: 84px; margin-bottom: 64px; }
 .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -101,7 +81,7 @@ section { scroll-margin-top: 84px; margin-bottom: 64px; }
 .tile .t-val small { font-size: 13px; color: var(--muted); font-weight: 600; }
 .tile canvas { width: 100%; height: 38px; display: block; }
 
-/* ============ EVENTS ============ */
+/* EVENTS */
 .ev-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .ev-toolbar input, .ev-toolbar select { flex: 1; min-width: 180px; background: var(--bg1); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; transition: .2s; }
 .ev-toolbar input:hover, .ev-toolbar select:hover { border-color: var(--cyan); }
@@ -110,7 +90,7 @@ section { scroll-margin-top: 84px; margin-bottom: 64px; }
 .ev-chip:hover { color: var(--text); border-color: var(--line2); }
 .ev-chip.active { color: #04121c; background: linear-gradient(135deg, var(--cyan), var(--blue)); border-color: transparent; }
 .ev-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
-.ev-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: .18s; }
+.ev-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); transition: .18s; }
 .ev-row:hover { border-color: var(--line2); transform: translateX(4px); }
 .sev-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .sev-info { background: var(--blue); box-shadow: 0 0 8px color-mix(in srgb, var(--blue) 70%, transparent); }
@@ -122,7 +102,7 @@ section { scroll-margin-top: 84px; margin-bottom: 64px; }
 .ev-time { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; flex: none; }
 .ev-empty { padding: 36px; text-align: center; color: var(--faint); font-size: 14px; }
 
-/* ============ CONTROLS ============ */
+/* CONTROLS */
 .ctl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
 .ctl-row:last-child { border-bottom: 0; }
 .ctl-row label { font-size: 13.5px; font-weight: 600; color: var(--muted); }
@@ -135,24 +115,22 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px;
 .switch .sl::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--muted); transition: .25s; }
 .switch input:checked + .sl { background: color-mix(in srgb, var(--lime) 30%, var(--surface)); border-color: var(--lime); }
 .switch input:checked + .sl::after { left: 23px; background: var(--lime); box-shadow: 0 0 10px color-mix(in srgb, var(--lime) 70%, transparent); }
+.readonly-banner { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; background: color-mix(in srgb, var(--blue) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent); color: var(--blue); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 
-/* ============ CAMERA ============ */
-.cam-frame { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid var(--line2); background: #010704; transition: border-color .3s, box-shadow .3s; }
-.cam-frame.alarm { border-color: var(--red); box-shadow: 0 0 34px color-mix(in srgb, var(--red) 40%, transparent); animation: alarmPulse 1s infinite; }
-@keyframes alarmPulse { 0%, 100% { box-shadow: 0 0 24px color-mix(in srgb, var(--red) 30%, transparent); } 50% { box-shadow: 0 0 44px color-mix(in srgb, var(--red) 55%, transparent); } }
-#camCanvas { width: 100%; display: block; aspect-ratio: 16/9; }
+/* CAMERA */
+.cam-frame { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid var(--line2); background: #010704; }
+.cam-frame img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: #010704; }
+.cam-hud { position: absolute; top: 10px; display: flex; align-items: center; gap: 8px; font: 700 12px Consolas, monospace; color: rgba(160,255,190,.9); pointer-events: none; text-shadow: 0 0 6px rgba(0,0,0,.8); }
+.cam-hud.left { left: 14px; }
+.cam-hud.right { right: 14px; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #fb4d6d; animation: camBlink 1s steps(2, start) infinite; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.gallery a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); transition: .2s; }
+.gallery a:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.gallery img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.gallery .g-date { padding: 6px; font-size: 10px; color: var(--faint); }
 
-/* ============ READONLY OVERLAY ============ */
-.readonly-banner {
-  padding: 10px 14px; border-radius: 10px; margin-bottom: 14px;
-  background: color-mix(in srgb, var(--blue) 10%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
-  color: var(--blue); font-size: 13px; font-weight: 600;
-  display: flex; align-items: center; gap: 8px;
-}
-.readonly-banner svg { width: 16px; height: 16px; flex: none; }
-
-/* ============ TOASTS ============ */
+/* TOASTS */
 #toasts { position: fixed; bottom: 20px; right: 20px; z-index: 120; display: flex; flex-direction: column; gap: 10px; max-width: min(380px, 90vw); }
 .toast { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 13px; background: var(--surface2); border: 1px solid var(--line2); border-left: 4px solid var(--cyan); box-shadow: 0 12px 40px rgba(0,0,0,.5); animation: toastIn .35s cubic-bezier(.2,.9,.3,1.2); font-size: 13.5px; font-weight: 600; }
 .toast.warn { border-left-color: var(--amber); }
@@ -163,6 +141,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px;
 footer { border-top: 1px solid var(--line); padding: 26px clamp(14px, 3vw, 32px); text-align: center; color: var(--faint); font-size: 12.5px; }
 footer b { color: var(--muted); }
 
+@media (max-width: 980px) { .cam-grid { grid-template-columns: 1fr !important; } }
 @media (max-width: 880px) {
   nav { position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--surface2); border-bottom: 1px solid var(--line2); padding: 12px; display: none; gap: 4px; z-index: 40; }
   nav.open { display: flex; }
@@ -172,7 +151,7 @@ footer b { color: var(--muted); }
 </head>
 <body>
 
-<!-- ============ LOGIN SCREEN ============ -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
     <div class="login-brand">
@@ -200,9 +179,8 @@ footer b { color: var(--muted); }
   </div>
 </div>
 
-<!-- ============ MAIN APP (скрыт до входа) ============ -->
+<!-- APP -->
 <div id="app" style="display: none;">
-
 <header>
   <a class="brand" href="#overview">
     <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="fx2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><path d="M4 5 L12 11 L16 9 L20 11 L28 5 L26.5 18 L16 27.5 L5.5 18 Z" fill="url(#fx2)"/><circle cx="12" cy="16" r="1.7" fill="#060a13"/><circle cx="20" cy="16" r="1.7" fill="#060a13"/><path d="M14.5 21.5 L16 23 L17.5 21.5" stroke="#060a13" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -212,7 +190,7 @@ footer b { color: var(--muted); }
     <a href="#overview" class="active">Обзор</a>
     <a href="#camera">Камера</a>
     <a href="#events">События</a>
-    <a href="#control" id="navControl">Управление</a>
+    <a href="#control">Управление</a>
   </nav>
   <div class="top-actions">
     <span class="pill" id="statusPill">ЗАГРУЗКА...</span>
@@ -257,6 +235,18 @@ footer b { color: var(--muted); }
     </div>
   </div>
 
+    <div class="card" style="margin-top: 16px;">
+    <h3><span class="dot"></span>Плата Luckfox Pico · телеметрия с устройства</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;font-size:13px;">
+      <div><div style="color:var(--faint);font-size:11px;">СВЯЗЬ</div><div id="devOnline" style="font-weight:800;">—</div></div>
+      <div><div style="color:var(--faint);font-size:11px;">ТЕМПЕРАТУРА SoC</div><div id="devTemp" class="mono">—</div></div>
+      <div><div style="color:var(--faint);font-size:11px;">АПТАЙМ</div><div id="devUptime" class="mono">—</div></div>
+      <div><div style="color:var(--faint);font-size:11px;">НАГРУЗКА</div><div id="devLoad" class="mono">—</div></div>
+      <div><div style="color:var(--faint);font-size:11px;">РЕЖИМ ДЕМОНА</div><div id="devMode" class="mono">—</div></div>
+      <div><div style="color:var(--faint);font-size:11px;">PID ДЕМОНА</div><div id="devPid" class="mono">—</div></div>
+    </div>
+  </div>
+
   <div class="card" style="margin-top: 16px;">
     <h3><span class="dot"></span>Последние события</h3>
     <div id="recentEvents" class="ev-list" style="max-height: 280px;"></div>
@@ -264,8 +254,39 @@ footer b { color: var(--muted); }
 </section>
 
 <section id="camera">
-  <div class="sec-head"><span class="tag">live</span><h2>Камера · ночной режим</h2></div>
-  <div class="cam-frame" id="camFrame"><canvas id="camCanvas"></canvas></div>
+  <div class="sec-head">
+    <span class="tag">live</span><h2>IP-камера · живой поток</h2>
+    <div style="margin-left: auto; display: flex; gap: 10px;">
+      <button class="btn btn-ghost btn-sm" id="camRefresh">🔄 Поток</button>
+      <button class="btn btn-primary btn-sm" id="camCapture">📸 Снимок + Детекция</button>
+    </div>
+  </div>
+
+  <div class="grid cam-grid" style="grid-template-columns: 2fr 1fr;">
+    <div class="cam-frame" id="camFrame">
+      <img id="camLive" src="/api/camera/stream" alt="Живой поток с IP-камеры">
+      <div class="cam-hud left"><span class="rec-dot"></span> REC · CAM 01 · <span id="camMode">LIVE</span></div>
+      <div class="cam-hud right" id="camHudTime">--:--:--</div>
+      <div id="camDarkOverlay" style="display:none;position:absolute;inset:0;background:rgba(1,7,4,.93);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);font-size:14px;z-index:5;">
+        <div style="font-size:34px;">🌙</div>
+        <div style="font-weight:800;">Освещение отсутствует</div>
+        <div style="font-size:12px;color:var(--faint);">Камера в спящем режиме · яркость: <span id="camLightLevel">—</span>/255</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Результат детекции</h3>
+      <div id="detectionResult" style="font-size: 13px; line-height: 1.8;">
+        <div style="color: var(--faint);">Нажми «Снимок + Детекция» для анализа кадра.</div>
+      </div>
+      <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--faint);" id="camInfo">IP: — · протокол: —</div>
+      <div style="margin-top:6px;font-size:12px;color:var(--faint);" id="camLightInfo">Освещение: —</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 16px;">
+    <h3><span class="dot"></span>Последние снимки архива</h3>
+    <div id="camGallery" class="gallery"></div>
+  </div>
 </section>
 
 <section id="events">
@@ -293,8 +314,7 @@ footer b { color: var(--muted); }
 <section id="control">
   <div class="sec-head"><span class="tag">config</span><h2>Управление устройством</h2></div>
   <div id="readonlyBanner" class="readonly-banner" style="display: none;">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    <span>Режим просмотра. Изменение настроек доступно только администратору.</span>
+    <span>🔒 Режим просмотра. Изменение настроек доступно только администратору.</span>
   </div>
   <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
     <div class="card">
@@ -324,40 +344,33 @@ footer b { color: var(--muted); }
 </main>
 
 <footer>
-  <b>ОВС · Luckfox Pico Max</b> · RV1106 / Buildroot 2023.02.6
+  <b>ОВС · Luckfox Pico Max</b> · RV1106 / Buildroot 2023.02.6 · IP-камера: RTSP + ffmpeg
 </footer>
-
 </div>
 
 <div id="toasts"></div>
 
 <script>
 'use strict';
-
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtT = ts => new Date(ts * 1000).toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-const fmtD = ts => new Date(ts * 1000).toLocaleString('ru-RU', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+const fmtT = ts => new Date(ts * 1000).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+const fmtD = ts => new Date(ts * 1000).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'});
+const TYPE_LABEL = {person:'Человек', motion:'Движение', alarm:'Тревога', power:'Питание', system:'Система', watchdog:'Watchdog'};
+const SEV_LABEL = {info:'Инфо', warn:'Внимание', crit:'Критично'};
 
-const TYPE_LABEL = {person: 'Человек', motion: 'Движение', alarm: 'Тревога', power: 'Питание', system: 'Система', watchdog: 'Watchdog'};
-const SEV_LABEL = {info: 'Инфо', warn: 'Внимание', crit: 'Критично'};
-
-let currentUser = null; // {username, role}
+let currentUser = null;
 let S = {
   armed: true,
-  settings: {sensitivity: 65, g_threshold: 5, verify_delay: 2, sms_enabled: false, siren_enabled: true, sms_phone: '', sleep_timeout: 30, watchdog: true},
-  events: [],
-  stats: {total: 0, last24h: 0},
-  system: {uptime: 0, pid: 0, platform: '', disk_free: 0}
+  settings: {sensitivity:65, g_threshold:5, verify_delay:2, sms_enabled:false, siren_enabled:true, sms_phone:'', sleep_timeout:30, watchdog:true},
+  events: [], stats: {total:0, last24h:0}, system: {uptime:0, pid:0, platform:'', machine:'', disk_free:0}
 };
-let filters = {q: '', type: 'all', sev: 'all'};
+let filters = {q:'', type:'all', sev:'all'};
 let lastFetch = 0;
-
 const isAdmin = () => currentUser && currentUser.role === 'admin';
 
-// ================= TOASTS =================
-function toast(msg, type = 'ok') {
+function toast(msg, type='ok') {
   const t = document.createElement('div');
   t.className = 'toast ' + type;
   t.textContent = msg;
@@ -365,111 +378,68 @@ function toast(msg, type = 'ok') {
   setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 4200);
 }
 
-// ================= AUTH =================
-async function api(path, opts = {}) {
-  try {
-    const r = await fetch('/api' + path, {
-      headers: {'Content-Type': 'application/json'},
-      credentials: 'same-origin',
-      ...opts
-    });
-    if (r.status === 401) {
-      showLogin('Сессия истекла, войдите снова');
-      throw new Error('unauthorized');
-    }
-    if (r.status === 403) {
-      toast('Недостаточно прав', 'err');
-      return null;
-    }
-    if (!r.ok) return null;
-    return await r.json();
-  } catch (e) {
-    if (e.message === 'unauthorized') throw e;
-    console.error('API error:', path, e);
-    return null;
-  }
+// ================= API =================
+async function api(path, opts={}) {
+  const r = await fetch('/api' + path, {headers: {'Content-Type':'application/json'}, credentials:'same-origin', ...opts});
+  if (r.status === 401) { showLogin('Сессия истекла, войдите снова'); throw new Error('unauthorized'); }
+  if (r.status === 403) { toast('Недостаточно прав', 'err'); return null; }
+  if (!r.ok) return null;
+  return await r.json();
 }
 
+// ================= AUTH =================
 async function checkAuth() {
   try {
     const me = await api('/auth/me');
-    if (me && me.username) {
-      currentUser = me;
-      enterApp();
-      return true;
-    }
+    if (me && me.username) { currentUser = me; enterApp(); return; }
   } catch (e) {}
   showLogin();
-  return false;
 }
-
 function showLogin(errMsg) {
   $('#loginScreen').style.display = 'flex';
   $('#app').style.display = 'none';
-  if (errMsg) {
-    $('#loginErr').textContent = errMsg;
-  }
+  if (errMsg) $('#loginErr').textContent = errMsg;
 }
-
 function enterApp() {
   $('#loginScreen').style.display = 'none';
   $('#app').style.display = 'block';
   $('#userName').textContent = currentUser.username;
-  const rolePill = $('#rolePill');
-  if (currentUser.role === 'admin') {
-    rolePill.textContent = 'ADMIN';
-    rolePill.className = 'pill admin';
-  } else {
-    rolePill.textContent = 'USER';
-    rolePill.className = 'pill user';
-  }
-  // Скрываем вкладку "Управление" для user (или показываем в режиме read-only)
+  const rp = $('#rolePill');
+  rp.textContent = currentUser.role === 'admin' ? 'ADMIN' : 'USER';
+  rp.className = 'pill ' + (currentUser.role === 'admin' ? 'admin' : 'user');
   if (isAdmin()) {
     $('#readonlyBanner').style.display = 'none';
     $$('[data-set], [data-toggle]').forEach(el => el.disabled = false);
-    $('#ctlApply').disabled = false;
-    $('#ctlReset').disabled = false;
+    $('#ctlApply').disabled = false; $('#ctlReset').disabled = false;
   } else {
     $('#readonlyBanner').style.display = 'flex';
     $$('[data-set], [data-toggle]').forEach(el => el.disabled = true);
-    $('#ctlApply').disabled = true;
-    $('#ctlReset').disabled = true;
+    $('#ctlApply').disabled = true; $('#ctlReset').disabled = true;
   }
-  loadAll();
+  loadAll().catch(()=>{});
+  loadGallery().catch(()=>{});
+  loadCameraConfig().catch(()=>{});
 }
-
-$('#loginForm').addEventListener('submit', async (e) => {
+$('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const username = $('#loginUser').value.trim();
   const password = $('#loginPass').value;
   $('#loginErr').textContent = '';
-  if (!username || !password) {
-    $('#loginErr').textContent = 'Введите логин и пароль';
-    return;
-  }
   try {
-    const r = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      credentials: 'same-origin',
-      body: JSON.stringify({username, password})
-    });
+    const r = await fetch('/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({username, password})});
     if (r.ok) {
       currentUser = await r.json();
       $('#loginPass').value = '';
       enterApp();
       toast('Добро пожаловать, ' + currentUser.username + '!', 'ok');
     } else {
-      const data = await r.json().catch(() => ({}));
-      $('#loginErr').textContent = data.detail || 'Неверный логин или пароль';
+      const d = await r.json().catch(() => ({}));
+      $('#loginErr').textContent = d.detail || 'Неверный логин или пароль';
     }
-  } catch (err) {
-    $('#loginErr').textContent = 'Ошибка сети: ' + err.message;
-  }
+  } catch (err) { $('#loginErr').textContent = 'Ошибка сети: ' + err.message; }
 });
-
 $('#logoutBtn').addEventListener('click', async () => {
-  await api('/auth/logout', {method: 'POST'});
+  try { await api('/auth/logout', {method:'POST'}); } catch (e) {}
   currentUser = null;
   showLogin();
   toast('Вы вышли из системы', 'ok');
@@ -478,10 +448,10 @@ $('#logoutBtn').addEventListener('click', async () => {
 // ================= DATA =================
 async function loadAll() {
   const [events, stats, settings, system] = await Promise.all([
-    api('/events?limit=200').catch(() => null),
-    api('/stats').catch(() => null),
-    api('/settings').catch(() => null),
-    api('/system/status').catch(() => null)
+    api('/events?limit=200').catch(()=>null),
+    api('/stats').catch(()=>null),
+    api('/settings').catch(()=>null),
+    api('/system/status').catch(()=>null)
   ]);
   if (events) S.events = events;
   if (stats) S.stats = stats;
@@ -491,226 +461,137 @@ async function loadAll() {
   $('#statusPill').textContent = S.armed ? 'ОХРАНА' : 'СНЯТО';
   $('#statusPill').classList.add('live');
 }
-
-// ================= RENDER =================
-function render() {
-  renderStats();
-  renderSystem();
-  renderRecentEvents();
-  renderEvents();
-  syncControls();
-}
-
-function renderStats() {
-  $('#statTotal').textContent = S.stats.total;
-  $('#stat24h').textContent = S.stats.last24h;
-}
-
+function render() { renderStats(); renderSystem(); renderRecent(); renderEvents(); syncControls(); }
+function renderStats() { $('#statTotal').textContent = S.stats.total; $('#stat24h').textContent = S.stats.last24h; }
 function renderSystem() {
-  const up = S.system.uptime;
-  const h = Math.floor(up / 3600);
-  const m = Math.floor((up % 3600) / 60);
-  $('#sysUptime').textContent = `${h}ч ${m}м`;
-  $('#sysPid').textContent = S.system.pid;
-  $('#sysPlatform').textContent = S.system.platform + ' / ' + S.system.machine;
-  $('#sysDisk').textContent = (S.system.disk_free / 1024 / 1024 / 1024).toFixed(1) + ' ГБ';
+  const up = S.system.uptime || 0;
+  $('#sysUptime').textContent = Math.floor(up/3600) + 'ч ' + Math.floor((up%3600)/60) + 'м';
+  $('#sysPid').textContent = S.system.pid || '—';
+  $('#sysPlatform').textContent = (S.system.platform || '—') + ' / ' + (S.system.machine || '—');
+  $('#sysDisk').textContent = ((S.system.disk_free || 0)/1024/1024/1024).toFixed(1) + ' ГБ';
 }
-
-function renderRecentEvents() {
+function renderRecent() {
   const list = S.events.slice(0, 5);
   $('#recentEvents').innerHTML = list.length ? list.map(e => `
     <div class="ev-row">
       <span class="sev-dot sev-${e.severity}"></span>
-      <div class="ev-main">
-        <div class="ev-title">${esc(e.title)}</div>
-        <div class="ev-meta">${TYPE_LABEL[e.type]}${e.zone ? ' · ' + esc(e.zone) : ''}</div>
-      </div>
+      <div class="ev-main"><div class="ev-title">${esc(e.title)}</div><div class="ev-meta">${TYPE_LABEL[e.type] || e.type}${e.zone ? ' · ' + esc(e.zone) : ''}</div></div>
       <span class="ev-time">${fmtT(e.ts)}</span>
-    </div>
-  `).join('') : '<div class="ev-empty">Нет событий</div>';
+    </div>`).join('') : '<div class="ev-empty">Нет событий</div>';
 }
-
 function renderEvents() {
-  let list = S.events.filter(e => {
+  const list = S.events.filter(e => {
     if (filters.type !== 'all' && e.type !== filters.type) return false;
     if (filters.sev !== 'all' && e.severity !== filters.sev) return false;
-    if (filters.q) {
-      const hay = (e.title + ' ' + e.detail + ' ' + (e.zone || '')).toLowerCase();
-      if (!hay.includes(filters.q)) return false;
-    }
+    if (filters.q) { const hay = (e.title+' '+e.detail+' '+(e.zone||'')).toLowerCase(); if (!hay.includes(filters.q)) return false; }
     return true;
   });
   $('#evList').innerHTML = list.length ? list.map(e => `
     <div class="ev-row">
       <span class="sev-dot sev-${e.severity}"></span>
-      <div class="ev-main">
-        <div class="ev-title">${esc(e.title)}</div>
-        <div class="ev-meta">${TYPE_LABEL[e.type]}${e.zone ? ' · ' + esc(e.zone) : ''}${e.conf ? ' · conf ' + e.conf.toFixed(2) : ''} · ${esc(e.detail)}</div>
-      </div>
+      <div class="ev-main"><div class="ev-title">${esc(e.title)}</div><div class="ev-meta">${TYPE_LABEL[e.type] || e.type}${e.zone ? ' · ' + esc(e.zone) : ''}${e.conf ? ' · conf ' + Number(e.conf).toFixed(2) : ''} · ${esc(e.detail)}</div></div>
       <span class="ev-time">${fmtD(e.ts)}</span>
-    </div>
-  `).join('') : '<div class="ev-empty">Ничего не найдено</div>';
-  $('#evCount').textContent = `Всего: ${S.events.length} · Показано: ${list.length}`;
+    </div>`).join('') : '<div class="ev-empty">Ничего не найдено</div>';
+  $('#evCount').textContent = 'Всего: ' + S.events.length + ' · Показано: ' + list.length;
 }
 
 // ================= CONTROLS =================
-const FMT = {
-  sensitivity: v => v + '%',
-  g_threshold: v => v,
-  verify_delay: v => v + ' с',
-  sleep_timeout: v => v + ' с'
-};
-
-function paintRange(el) {
-  const p = (el.value - el.min) / (el.max - el.min) * 100;
-  el.style.setProperty('--fill', p + '%');
-}
-
+const FMT = {sensitivity: v => v + '%', g_threshold: v => v, verify_delay: v => v + ' с', sleep_timeout: v => v + ' с'};
+function paintRange(el) { el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
 function syncControls() {
   $$('input[data-set]').forEach(el => {
-    if (el.type === 'text') {
-      el.value = S.settings[el.dataset.set] || '';
-    } else {
-      const v = S.settings[el.dataset.set] ?? el.value;
-      el.value = v;
-      paintRange(el);
-      const o = $('[data-val="' + el.dataset.set + '"]');
-      if (o && FMT[el.dataset.set]) o.textContent = FMT[el.dataset.set](v);
-    }
+    const k = el.dataset.set;
+    if (el.type === 'text') { el.value = S.settings[k] || ''; return; }
+    const v = S.settings[k] ?? el.value;
+    el.value = v; paintRange(el);
+    const o = $('[data-val="' + k + '"]');
+    if (o && FMT[k]) o.textContent = FMT[k](v);
   });
-  $$('input[data-toggle]').forEach(el => {
-    el.checked = !!S.settings[el.dataset.toggle];
-  });
+  $$('input[data-toggle]').forEach(el => el.checked = !!S.settings[el.dataset.toggle]);
 }
-
 $$('input[data-set]').forEach(el => el.addEventListener('input', () => {
   if (!isAdmin()) return;
   const k = el.dataset.set;
   S.settings[k] = el.type === 'text' ? el.value : +el.value;
-  if (el.type !== 'text') {
-    paintRange(el);
-    const o = $('[data-val="' + k + '"]');
-    if (o && FMT[k]) o.textContent = FMT[k](S.settings[k]);
-  }
+  if (el.type !== 'text') { paintRange(el); const o = $('[data-val="' + k + '"]'); if (o && FMT[k]) o.textContent = FMT[k](S.settings[k]); }
 }));
-
 $$('input[data-toggle]').forEach(el => el.addEventListener('change', () => {
   if (!isAdmin()) { el.checked = !el.checked; toast('Только для администратора', 'warn'); return; }
   S.settings[el.dataset.toggle] = el.checked;
 }));
-
 $('#armBtn').onclick = () => {
   if (!isAdmin()) { toast('Поставить на охрану может только администратор', 'warn'); return; }
   S.armed = !S.armed;
   $('#armBtn').textContent = S.armed ? '● На охране' : '○ Снято с охраны';
   $('#armBtn').classList.toggle('off', !S.armed);
+  $('#statusPill').textContent = S.armed ? 'ОХРАНА' : 'СНЯТО';
   toast(S.armed ? 'Система поставлена на охрану' : 'Система снята с охраны', S.armed ? 'ok' : 'warn');
 };
-
 $('#ctlApply').onclick = async () => {
   if (!isAdmin()) { toast('Только для администратора', 'warn'); return; }
   toast('Применение настроек…');
-  const res = await api('/settings', {method: 'PUT', body: JSON.stringify(S.settings)});
-  if (res) toast('Настройки применены', 'ok');
-  else toast('Ошибка применения', 'err');
+  const res = await api('/settings', {method:'PUT', body: JSON.stringify(S.settings)}).catch(()=>null);
+  toast(res ? 'Настройки применены' : 'Ошибка применения', res ? 'ok' : 'err');
 };
-
 $('#ctlReset').onclick = () => {
   if (!isAdmin()) { toast('Только для администратора', 'warn'); return; }
-  S.settings = {sensitivity: 65, g_threshold: 5, verify_delay: 2, sms_enabled: false, siren_enabled: true, sms_phone: '', sleep_timeout: 30, watchdog: true};
+  S.settings = {sensitivity:65, g_threshold:5, verify_delay:2, sms_enabled:false, siren_enabled:true, sms_phone:'', sleep_timeout:30, watchdog:true};
   syncControls();
   toast('Настройки сброшены', 'warn');
 };
-
 $('#evSearch').addEventListener('input', e => { filters.q = e.target.value.trim().toLowerCase(); renderEvents(); });
 $('#evSev').addEventListener('change', e => { filters.sev = e.target.value; renderEvents(); });
 $('#evChips').addEventListener('click', e => {
-  const b = e.target.closest('.ev-chip');
-  if (!b) return;
+  const b = e.target.closest('.ev-chip'); if (!b) return;
   filters.type = b.dataset.type;
   $$('.ev-chip').forEach(c => c.classList.toggle('active', c === b));
   renderEvents();
 });
 
 // ================= EXPORT =================
-function download(name, blob) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}
-
-$('#evExportJson').onclick = () => {
-  download('ovs-events.json', new Blob([JSON.stringify(S.events, null, 2)], {type: 'application/json'}));
-  toast('Экспорт JSON готов', 'ok');
-};
-
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+$('#evExportJson').onclick = () => { download('ovs-events.json', new Blob([JSON.stringify(S.events, null, 2)], {type:'application/json'})); toast('Экспорт JSON готов', 'ok'); };
 $('#evExportCsv').onclick = () => {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = 'id;time;type;severity;title;detail;zone;conf;note\n' + S.events.map(e =>
-    [e.id, fmtD(e.ts), TYPE_LABEL[e.type], SEV_LABEL[e.severity], e.title, e.detail, e.zone || '', e.conf || '', e.note || ''].map(q).join(';')
+    [e.id, fmtD(e.ts), TYPE_LABEL[e.type] || e.type, SEV_LABEL[e.severity] || e.severity, e.title, e.detail, e.zone || '', e.conf ?? '', e.note || ''].map(q).join(';')
   ).join('\n');
-  download('ovs-events.csv', new Blob(['\ufeff' + csv], {type: 'text/csv'}));
+  download('ovs-events.csv', new Blob(['\ufeff' + csv], {type:'text/csv'}));
   toast('Экспорт CSV готов', 'ok');
 };
 
 // ================= TELEMETRY =================
-const T = {cpu: [], temp: [], ram: [], pow: [], pir: 0, g: 0};
-const TCOL = {cpu: '#22d3ee', temp: '#fbbf24', ram: '#a3e635', pow: '#fb923c'};
-for (let i = 0; i < 48; i++) {
-  T.cpu.push(20 + Math.random() * 15);
-  T.temp.push(45 + Math.random() * 8);
-  T.ram.push(100 + Math.random() * 30);
-  T.pow.push(400 + Math.random() * 150);
-}
-
+const T = {cpu:[], temp:[], ram:[], pow:[], pir:0, g:0};
+const TCOL = {cpu:'#22d3ee', temp:'#fbbf24', ram:'#a3e635', pow:'#fb923c'};
+for (let i = 0; i < 48; i++) { T.cpu.push(20+Math.random()*15); T.temp.push(45+Math.random()*8); T.ram.push(100+Math.random()*30); T.pow.push(400+Math.random()*150); }
 function walk(arr, target, jit, min, max) {
-  const v = arr[arr.length - 1] + (target - arr[arr.length - 1]) * 0.18 + (Math.random() - 0.5) * jit * 2;
+  const v = arr[arr.length-1] + (target - arr[arr.length-1]) * .18 + (Math.random()-.5) * jit * 2;
   arr.push(Math.max(min, Math.min(max, v)));
   if (arr.length > 60) arr.shift();
-  return arr[arr.length - 1];
+  return arr[arr.length-1];
 }
-
 function drawSpark(cv, data, color) {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const w = cv.clientWidth, h = cv.clientHeight;
   if (!w) return;
   if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
   const c = cv.getContext('2d');
-  c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.clearRect(0, 0, w, h);
-  const min = Math.min(...data), max = Math.max(...data), span = (max - min) || 1;
+  c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+  const min = Math.min(...data), max = Math.max(...data), span = (max-min)||1;
   c.beginPath();
-  data.forEach((v, i) => {
-    const x = i / (data.length - 1) * w;
-    const y = h - 3 - ((v - min) / span) * (h - 8);
-    i ? c.lineTo(x, y) : c.moveTo(x, y);
-  });
-  c.strokeStyle = color;
-  c.lineWidth = 1.8;
-  c.shadowColor = color;
-  c.shadowBlur = 6;
-  c.stroke();
-  c.shadowBlur = 0;
-  c.lineTo(w, h);
-  c.lineTo(0, h);
-  c.closePath();
-  const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, color + '33');
-  g.addColorStop(1, color + '00');
-  c.fillStyle = g;
-  c.fill();
+  data.forEach((v,i) => { const x = i/(data.length-1)*w, y = h-3-((v-min)/span)*(h-8); i ? c.lineTo(x,y) : c.moveTo(x,y); });
+  c.strokeStyle = color; c.lineWidth = 1.8; c.shadowColor = color; c.shadowBlur = 6; c.stroke(); c.shadowBlur = 0;
+  c.lineTo(w,h); c.lineTo(0,h); c.closePath();
+  const g = c.createLinearGradient(0,0,0,h); g.addColorStop(0, color+'33'); g.addColorStop(1, color+'00');
+  c.fillStyle = g; c.fill();
 }
-
 function telemetryTick() {
-  const cpu = walk(T.cpu, 25 + Math.random() * 10, 6, 1, 99);
-  const temp = walk(T.temp, 48 + cpu * 0.2, 1.2, 36, 85);
-  const ram = walk(T.ram, 115 + Math.random() * 10, 4, 80, 200);
-  const pow = walk(T.pow, 450 + Math.random() * 80, 40, 300, 700);
-  T.pir = Math.random() < 0.05 ? 1 : (T.pir > 0 ? T.pir - 1 : 0);
-  T.g = Math.random() < 0.03 ? 1 : (T.g > 0 ? T.g - 1 : 0);
-
+  const cpu = walk(T.cpu, 25+Math.random()*10, 6, 1, 99);
+  const temp = walk(T.temp, 48+cpu*.2, 1.2, 36, 85);
+  const ram = walk(T.ram, 115+Math.random()*10, 4, 80, 200);
+  const pow = walk(T.pow, 450+Math.random()*80, 40, 300, 700);
+  T.pir = Math.random() < .05 ? 3 : Math.max(0, T.pir-1);
+  T.g = Math.random() < .03 ? 3 : Math.max(0, T.g-1);
   $('#tCpu').textContent = cpu.toFixed(0);
   $('#tTemp').textContent = temp.toFixed(1);
   $('#tRam').textContent = ram.toFixed(0);
@@ -719,146 +600,119 @@ function telemetryTick() {
   $('#tPir').style.color = T.pir ? 'var(--red)' : 'var(--magenta)';
   $('#tG').textContent = T.g ? 'УДАР' : 'норма';
   $('#tG').style.color = T.g ? 'var(--red)' : 'var(--blue)';
-
   drawSpark($('#sCpu'), T.cpu, TCOL.cpu);
   drawSpark($('#sTemp'), T.temp, TCOL.temp);
   drawSpark($('#sRam'), T.ram, TCOL.ram);
   drawSpark($('#sPow'), T.pow, TCOL.pow);
 }
 
-// ================= CAMERA =================
-const cam = $('#camCanvas'), cx = cam.getContext('2d');
-const noiseCv = document.createElement('canvas');
-noiseCv.width = noiseCv.height = 128;
-{
-  const nc = noiseCv.getContext('2d'), id = nc.createImageData(128, 128);
-  for (let i = 0; i < id.data.length; i += 4) {
-    const v = Math.random() * 255;
-    id.data[i] = v * 0.35;
-    id.data[i + 1] = v;
-    id.data[i + 2] = v * 0.5;
-    id.data[i + 3] = 255;
-  }
-  nc.putImageData(id, 0, 0);
+// ================= LIVE CAMERA (MJPEG + fallback) =================
+const camLive = $('#camLive');
+let camPolling = false;
+function camSetLive() {
+  camPolling = false;
+  $('#camMode').textContent = 'LIVE';
+  camLive.src = '/api/camera/stream?t=' + Date.now();
 }
-let noisePat = null, lastFrame = 0;
+function camStartPolling() {
+  if (camPolling) return;
+  camPolling = true;
+  $('#camMode').textContent = 'SNAPSHOT MODE';
+  const tickSnap = () => { camLive.src = '/api/camera/snapshot?t=' + Date.now(); };
+  tickSnap();
+  setInterval(tickSnap, 2000);
+}
+camLive.addEventListener('error', () => camStartPolling());
+$('#camRefresh').onclick = () => { camPolling ? camStartPolling() : camSetLive(); };
 
-function drawCam(t) {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const w = cam.clientWidth, h = cam.clientHeight;
-  if (!w) return;
-  if (cam.width !== Math.round(w * dpr)) {
-    cam.width = Math.round(w * dpr);
-    cam.height = Math.round(h * dpr);
-    noisePat = null;
-  }
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!noisePat) noisePat = cx.createPattern(noiseCv, 'repeat');
-  const now = Date.now();
-  cx.save();
-  const bg = cx.createRadialGradient(w / 2, h / 2, h * 0.1, w / 2, h / 2, w * 0.75);
-  bg.addColorStop(0, '#07210f');
-  bg.addColorStop(1, '#010603');
-  cx.fillStyle = bg;
-  cx.fillRect(0, 0, w, h);
-  cx.save();
-  cx.globalAlpha = 0.3;
-  cx.translate(-Math.random() * 128, -Math.random() * 128);
-  cx.fillStyle = noisePat;
-  cx.fillRect(0, 0, w + 256, h + 256);
-  cx.restore();
-  cx.fillStyle = 'rgba(120, 255, 170, 0.07)';
-  cx.fillRect(0, 0, w, h);
-  if (T.pir || T.g) {
-    const px = w * 0.5 + Math.sin(t / 900) * w * 0.2;
-    const py = h * 0.6;
-    const bw = w * 0.08, bh = h * 0.4;
-    cx.save();
-    cx.shadowColor = 'rgba(140, 255, 180, 0.8)';
-    cx.shadowBlur = 18;
-    cx.fillStyle = 'rgba(150, 255, 190, 0.28)';
-    cx.beginPath();
-    cx.arc(px, py - bh * 0.32, bw * 0.24, 0, 7);
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(px - bw * 0.3, py + bh * 0.5);
-    cx.quadraticCurveTo(px - bw * 0.34, py - bh * 0.1, px, py - bh * 0.12);
-    cx.quadraticCurveTo(px + bw * 0.34, py - bh * 0.1, px + bw * 0.3, py + bh * 0.5);
-    cx.closePath();
-    cx.fill();
-    cx.restore();
-    const col = '#fb4d6d';
-    const x0 = px - bw * 0.62, y0 = py - bh * 0.62, x1 = px + bw * 0.62, y1 = py + bh * 0.58, L = 14;
-    cx.strokeStyle = col;
-    cx.lineWidth = 2.4;
-    cx.shadowColor = col;
-    cx.shadowBlur = 10;
-    [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, dx, dy]) => {
-      cx.beginPath();
-      cx.moveTo(x + dx * L, y);
-      cx.lineTo(x, y);
-      cx.lineTo(x, y + dy * L);
-      cx.stroke();
-    });
-    cx.shadowBlur = 0;
-    cx.fillStyle = col;
-    cx.font = '700 12px Consolas, monospace';
-    cx.fillText('DETECTED', x0, y0 - 8);
-  }
-  const vg = cx.createRadialGradient(w / 2, h / 2, h * 0.35, w / 2, h / 2, w * 0.8);
-  vg.addColorStop(0, 'rgba(0,0,0,0)');
-  vg.addColorStop(1, 'rgba(0,0,0,0.55)');
-  cx.fillStyle = vg;
-  cx.fillRect(0, 0, w, h);
-  cx.font = '700 12px Consolas, monospace';
-  cx.fillStyle = 'rgba(160, 255, 190, 0.9)';
-  if (Math.floor(t / 500) % 2) {
-    cx.fillStyle = '#fb4d6d';
-    cx.beginPath();
-    cx.arc(16, 18, 5, 0, 7);
-    cx.fill();
-  }
-  cx.fillStyle = 'rgba(160, 255, 190, 0.9)';
-  cx.fillText('REC  CAM 01 · IR 70%', 30, 22);
-  cx.textAlign = 'right';
-  cx.fillText(fmtT(now / 1000), w - 14, 22);
-  cx.textAlign = 'left';
-  cx.restore();
+async function loadCameraConfig() {
+  const cfg = await api('/camera/config');
+  if (cfg) $('#camInfo').innerHTML = 'IP: <b>' + esc(cfg.ip) + '</b> · протокол: <b>' + esc(cfg.protocol) + '</b>';
 }
+async function loadGallery() {
+  const items = await api('/camera/gallery?limit=12');
+  const g = $('#camGallery');
+  if (!items || !items.length) { g.innerHTML = '<div style="color:var(--faint);font-size:13px;">Снимков пока нет. Нажми «Снимок + Детекция».</div>'; return; }
+  g.innerHTML = items.map(it => {
+    const dt = new Date(it.mtime*1000).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    return '<a href="/api/camera/images/' + encodeURIComponent(it.name) + '" target="_blank">' +
+           '<img src="/api/camera/images/' + encodeURIComponent(it.name) + '" loading="lazy" alt="">' +
+           '<div class="g-date">' + dt + '</div></a>';
+  }).join('');
+}
+$('#camCapture').onclick = async () => {
+  const btn = $('#camCapture');
+  btn.disabled = true; btn.textContent = '⏳ Анализ...';
+  try {
+    const r = await fetch('/api/camera/capture', {method:'POST', credentials:'same-origin'});
+    if (r.status === 401) { showLogin('Сессия истекла'); return; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    let html = d.detected
+      ? '<div style="color:var(--red);font-weight:800;font-size:16px;">⚠ ОБНАРУЖЕН ЧЕЛОВЕК</div>'
+      : '<div style="color:var(--muted);">✓ Человек не обнаружен</div>';
+    html += '<div>Силуэтов: <b>' + d.persons + '</b></div>';
+    html += '<div>Лиц: <b>' + d.faces + '</b></div>';
+    html += '<div>Уверенность: <b>' + (d.confidence || 0).toFixed(2) + '</b></div>';
+    html += '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);">' +
+            'Оригинал: <a href="/api/camera/images/' + encodeURIComponent(d.original_image) + '" target="_blank">' + esc(d.original_image) + '</a><br>' +
+            'С рамками: <a href="/api/camera/images/' + encodeURIComponent(d.annotated_image) + '" target="_blank">' + esc(d.annotated_image) + '</a></div>';
+    $('#detectionResult').innerHTML = html;
+    loadGallery().catch(()=>{});
+    loadAll().catch(()=>{});
+    toast(d.detected ? '⚠ Обнаружен человек! Снимок в архиве.' : 'Снимок сохранён, человек не обнаружен.', d.detected ? 'warn' : 'ok');
+  } catch (e) {
+    $('#detectionResult').innerHTML = '<div style="color:var(--red);">Ошибка: ' + esc(e.message) + '</div>';
+    toast('Камера недоступна', 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '📸 Снимок + Детекция';
+  }
+};
+setInterval(() => { $('#camHudTime').textContent = new Date().toLocaleTimeString('ru-RU'); }, 1000);
 
-function camLoop(t) {
-  requestAnimationFrame(camLoop);
-  if (document.hidden) return;
-  if (t - lastFrame < 1000 / 24) return;
-  lastFrame = t;
-  drawCam(t);
+// ================= LIGHT + LUCKFOX DEVICE =================
+async function loadLightState() {
+  const l = await api('/camera/light');
+  if (!l) return;
+  const ov = $('#camDarkOverlay');
+  if (l.enabled && !l.camera_active) {
+    ov.style.display = 'flex';
+    $('#camMode').textContent = 'DARK-SLEEP';
+  } else {
+    ov.style.display = 'none';
+    if (!camPolling) $('#camMode').textContent = 'LIVE';
+  }
+  $('#camLightLevel').textContent = l.level;
+  $('#camLightInfo').innerHTML = 'Освещение: <b>' + (l.light_on ? 'ВКЛ' : 'ВЫКЛ') + '</b> · яркость: <b>' + l.level + '</b>/255';
 }
-requestAnimationFrame(camLoop);
+async function loadDeviceStatus() {
+  const d = await api('/device/status');
+  if (!d) return;
+  $('#devOnline').innerHTML = d.online
+    ? '<span style="color:var(--ok)">● ONLINE</span>'
+    : '<span style="color:var(--red)">● OFFLINE</span>';
+  $('#devTemp').textContent = d.temp_c != null ? d.temp_c + ' °C' : '—';
+  $('#devUptime').textContent = d.uptime_s != null
+    ? Math.floor(d.uptime_s / 3600) + 'ч ' + Math.floor((d.uptime_s % 3600) / 60) + 'м' : '—';
+  $('#devLoad').textContent = d.load1 != null ? d.load1 : '—';
+  $('#devMode').textContent = d.mode || '—';
+  $('#devPid').textContent = d.daemon_pid || '—';
+}
 
 // ================= NAV =================
 const navObs = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      $$('#mainnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    }
-  });
+  es.forEach(e => { if (e.isIntersecting) $$('#mainnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
 }, {rootMargin: '-40% 0px -55% 0px'});
 $$('main section').forEach(s => navObs.observe(s));
 
 // ================= MAIN LOOP =================
-function tick() {
+setInterval(() => {
   telemetryTick();
   const now = Date.now();
-  if (currentUser && now - lastFetch > 5000) {
-    lastFetch = now;
-    loadAll().catch(() => {});
-  }
-}
-setInterval(tick, 1000);
+  if (currentUser && now - lastFetch > 5000) { lastFetch = now; loadAll().catch(()=>{}); loadLightState().catch(()=>{}); loadDeviceStatus().catch(()=>{});}
+}, 1000);
 
-// ================= BOOT =================
 checkAuth();
 </script>
-
 </body>
 </html>

@@ -1,7 +1,40 @@
-# Инструменты разработчика (не добавлять в Git)
-rkdevtool-release-*/
-DriverAssitant/
-*.exe
-*.dll
-*.ini
-*.pdf
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Snapshots and test images
+data/
+snap*.jpg
+t*.jpg
+test_*.jpg
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/*.log
+
+# Submodule docs (не коммитим содержимое подмодуля)
+Luckfox-Pico-docs/

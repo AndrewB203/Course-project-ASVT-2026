@@ -40,3 +40,13 @@ def init_db():
                 role TEXT NOT NULL DEFAULT 'user',
                 created_at REAL NOT NULL)"""
         )
+        c.execute(
+            """CREATE TABLE IF NOT EXISTS device_telemetry(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ts REAL NOT NULL,
+                temp_c REAL,
+                uptime_s INTEGER,
+                load1 REAL,
+                daemon_pid INTEGER,
+                mode TEXT)"""
+        )
